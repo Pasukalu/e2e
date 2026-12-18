@@ -156,11 +156,11 @@ export default {
 
 `htmlReport()` 在内存中生成报告，无需写入文件。默认使用 `media: 'screenshots'`，只嵌入截图文件，不附带视频、下载和日志产物；报告中已脱敏的 `appLog` 条目仍会显示在 App log 面板中。如果还想把 `.e2e/report.html` 和视频上传为工作流产物，可以在 `reporters` 中保留 `htmlReporter()`，沿用默认的媒体链接模式。
 
-- **内置 Markdown 产物：**传入 `artifact: 'markdown'`，将相同的 Markdown 摘要作为 `generic` 类型的拉取请求产物发布。
-- **自定义 HTML 或 Markdown 产物：**传入函数 `(run, signal) => ({ format: 'html' | 'markdown', body, name? })`，返回 `undefined` 则不发布。使用 `--last-failed` 重跑时，`run` 已包含合并后的结果，因此产物会与评论一致。
-- **自定义名称：**传入 `artifact: { report: htmlReport(), name: 'Checkout E2E' }` 或 `htmlReport({ name: 'Checkout E2E' })`。未指定名称时，HTML 产物默认名为 `e2e report`，Markdown 产物默认名为 `e2e summary`。报告器会在名称后附加 `key` 或 GitHub Actions 作业名，以区分矩阵作业和多作业工作流。使用同一 `key` 的作业也会共用产物名称；要分别发布报告，请为各作业设置不同的 `artifact.name`。
-- **只发布产物，不发评论：**设置 `artifact` 时同时设置 `comment: false`。
-- **互不影响：**评论和产物独立发布，一项失败不会隐藏另一项的摘要行。
+- **内置 Markdown 产物**：传入 `artifact: 'markdown'`，将相同的 Markdown 摘要作为 `generic` 类型的拉取请求产物发布。
+- **自定义 HTML 或 Markdown 产物**：传入函数 `(run, signal) => ({ format: 'html' | 'markdown', body, name? })`，返回 `undefined` 则不发布。使用 `--last-failed` 重跑时，`run` 已包含合并后的结果，因此产物会与评论一致。
+- **自定义名称**：传入 `artifact: { report: htmlReport(), name: 'Checkout E2E' }` 或 `htmlReport({ name: 'Checkout E2E' })`。未指定名称时，HTML 产物默认名为 `e2e report`，Markdown 产物默认名为 `e2e summary`。报告器会在名称后附加 `key` 或 GitHub Actions 作业名，以区分矩阵作业和多作业工作流。使用同一 `key` 的作业也会共用产物名称；要分别发布报告，请为各作业设置不同的 `artifact.name`。
+- **只发布产物，不发评论**：设置 `artifact` 时同时设置 `comment: false`。
+- **互不影响**：评论和产物独立发布，一项失败不会隐藏另一项的摘要行。
 
 <Warning>
 拉取请求的 HTML 产物包含完整报告、已脱敏的测试代码片段，以及在使用 `media: 'screenshots'` 或 `'embed'` 时未经脱敏的截图或视频画面。每次推送都会在拉取请求中新增一个版本。发布到公开仓库前，请检查测试画面是否包含敏感内容；只需文字时，请用 `htmlReport({ media: 'none' })`。
